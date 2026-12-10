@@ -3,18 +3,24 @@ import time
 from pathlib import Path
 from datetime import datetime
 import subprocess
+import yaml
 from logger import Logger
+HERE = Path(__file__).parent
 
-NOTES_PATH = Path(r"C:\ALL_WORK\obsidian_notes\Life")
-LOOP_DELAY = 5
+with open(HERE / "config.yaml", "r") as f:
+    cfg = yaml.safe_load(f)
+
+NOTES_PATH = cfg["NOTES_PATH"]
+LOOP_DELAY_S = cfg["LOOP_DELAY_S"]
+LOG_FILENAME = cfg["LOG_FILENAME"]
 
 # Setup logging
-LOG_PATH = Path(os.getenv("TEMP")) / "notesync"
-log = Logger(log_path=LOG_PATH)
+LOG_PATH = Path(os.getenv("TEMP")) / LOG_FILENAME
+log = Logger(log_path=LOG_PATH, log_filename=LOG_FILENAME)
 
 class ConflictError(Exception): pass
 
-def delay(): time.sleep(LOOP_DELAY)
+def delay(): time.sleep(LOOP_DELAY_S)
 
 def move_file(from_path, to_path):
     raise NotImplementedError()

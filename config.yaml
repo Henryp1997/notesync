@@ -1,0 +1,4 @@
+# Configuration for notesync.py
+NOTES_PATH  : C:/ALL_WORK/obsidian_notes/Life
+LOOP_DELAY_S: 5
+LOG_FILENAME: notesync
