@@ -6,11 +6,13 @@ class Logger():
     def __init__(
         self,
         log_path: str | Path,
-        log_filename: str = "notesync.log",
+        log_filename: str = "notesync",
         log_format: str = "%(asctime)s | %(levelname)s | %(message)s"
     ):
         self.log_path = log_path
         self.log_filename = log_filename
+        if not self.log_filename.endswith(".log"):
+            self.log_filename += ".log"
         self.log_file = self._create_log_file()
         self.log_format = log_format
 

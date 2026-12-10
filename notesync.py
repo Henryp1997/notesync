@@ -27,7 +27,13 @@ def move_file(from_path, to_path):
 
 
 def git(*args, check: bool = True, cwd: str = NOTES_PATH):
-    r = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    r = subprocess.run(
+        ["git", *args],
+        cwd=cwd,
+        capture_output=True,
+        text=True,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0) # 0 as fallback for Linux
+    )
     if check and r.returncode != 0:
         log.info(f"Return code: {r.returncode}")
         raise RuntimeError(f"git {' '.join(args)} failed: {r.stderr.strip()}")
