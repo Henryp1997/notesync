@@ -1,4 +1,5 @@
 import os
+import sys
 import time
 from pathlib import Path
 from datetime import datetime
@@ -67,12 +68,18 @@ def sync(loop_count: int):
     git("push")
 
 
-def main():
+def main(sync_once: bool, pull_once: bool):
     loop_count = 0
     while True:
         loop_count = loop_count % STATUS_NLOOPS
         try:
             sync(loop_count)
+            if sync_once:
+                log.info("Synced once. Exiting program")
+                break
+            if pull_once:
+                log.info("Pulled once. Exiting program")
+                break
         except ConflictError as e:
             log.error(f"Stopping due to error - {e}")
             break
@@ -83,4 +90,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sync_once = "--once" in sys.argv
+    pull_once = "--pull" in sys.argv or "-p" in sys.argv
+
+    main(
+        sync_once, pull_once
+    )
