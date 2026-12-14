@@ -17,7 +17,10 @@ STATUS_NLOOPS = cfg["STATUS_NLOOPS"]
 LOG_FILENAME = cfg["LOG_FILENAME"]
 
 # Setup logging
-LOG_PATH = Path(os.getenv("TEMP")) / LOG_FILENAME
+temp = Path(os.getenv("TEMP"))
+if temp is None:
+    temp = HERE
+LOG_PATH = temp / LOG_FILENAME
 log = Logger(log_path=LOG_PATH, log_filename=LOG_FILENAME)
 
 class ConflictError(Exception): pass
