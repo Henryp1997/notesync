@@ -1,4 +1,5 @@
 # Configuration for notesync.py
-NOTES_PATH  : C:/ALL_WORK/obsidian_notes/Life
-LOOP_DELAY_S: 5
-LOG_FILENAME: notesync
+NOTES_PATH   : C:/ALL_WORK/obsidian_notes/Life
+LOOP_DELAY_S : 20 # Delay between loops in seconds
+STATUS_NLOOPS: 2 # Number of loops until printing 'still alive' to log
+LOG_FILENAME : notesync

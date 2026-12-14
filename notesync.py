@@ -12,6 +12,7 @@ with open(HERE / "config.yaml", "r") as f:
 
 NOTES_PATH = Path(cfg["NOTES_PATH"])
 LOOP_DELAY_S = cfg["LOOP_DELAY_S"]
+STATUS_NLOOPS = cfg["STATUS_NLOOPS"]
 LOG_FILENAME = cfg["LOG_FILENAME"]
 
 # Setup logging
@@ -40,8 +41,8 @@ def git(*args, check: bool = True, cwd: str = NOTES_PATH):
     return r
 
 
-def sync(loop_count: int, status_nloops: int):
-    if loop_count == status_nloops - 1:
+def sync(loop_count: int):
+    if loop_count == STATUS_NLOOPS - 1:
         log.info("Notesync status: still running")
 
     status = git("status", "--porcelain").stdout.strip()
@@ -68,17 +69,16 @@ def sync(loop_count: int, status_nloops: int):
 
 def main():
     loop_count = 0
-    status_nloops = 10 # Update log with alive status for every nth pass through the loop
     while True:
-        loop_count = loop_count % status_nloops
+        loop_count = loop_count % STATUS_NLOOPS
         try:
-            sync(loop_count, status_nloops)
-            loop_count += 1
+            sync(loop_count)
         except ConflictError as e:
             log.error(f"Stopping due to error - {e}")
             break
         except RuntimeError as e:
             log.warning(f"Sync failed and will be retried. Error - {e}")
+        loop_count += 1
         delay()
 
 
