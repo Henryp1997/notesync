@@ -93,7 +93,7 @@ def main(sync_once: bool, pull_once: bool):
 
 
 if __name__ == "__main__":
-    sync_once = "--once" in sys.argv
+    sync_once = "--once" in sys.argv or "-o" in sys.argv
     pull_once = "--pull" in sys.argv or "-p" in sys.argv
 
     main(
