@@ -45,19 +45,20 @@ def git(*args, check: bool = True, cwd: str = NOTES_PATH):
     return r
 
 
-def sync(loop_count: int):
-    if loop_count == STATUS_NLOOPS - 1:
-        log.info("Notesync status: still running")
+def sync(loop_count: int, pull_only: bool = False):
+    if not pull_only:
+        if loop_count == STATUS_NLOOPS - 1:
+            log.info("Notesync status: still running")
 
-    status = git("status", "--porcelain").stdout.strip()
-    if not status:
-        # Git status is empty if no changes, when using --porcelain
-        return
+        status = git("status", "--porcelain").stdout.strip()
+        if not status:
+            # Git status is empty if no changes, when using --porcelain
+            return
 
-    log.info("Adding commit")
-    git("add", "-A")
-    git("commit", "-m", f"auto {datetime.now():%Y-%m-%dT%H:%M:%S}")
-    log.info("Commit successful")
+        log.info("Adding commit")
+        git("add", "-A")
+        git("commit", "-m", f"auto {datetime.now():%Y-%m-%dT%H:%M:%S}")
+        log.info("Commit successful")
 
     pull = git("pull", "--rebase", check=False)
     if pull.returncode != 0: # Pull failed
@@ -76,7 +77,7 @@ def main(sync_once: bool, pull_once: bool):
     while True:
         loop_count = loop_count % STATUS_NLOOPS
         try:
-            sync(loop_count)
+            sync(loop_count, pull_only=pull_once)
             if sync_once:
                 log.info("Synced once. Exiting program")
                 break
